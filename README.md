@@ -1,10 +1,11 @@
-# Chatbot Gemini (Flutter Web)
+# Chatbot Gemini (Flutter + Firebase)
 
-Application web Flutter : un chatbot qui utilise l'API Gemini, avec saisie vocale (micro) et navigation entre plusieurs écrans (TP Navigation, Atelier 5).
+Application Flutter : un chatbot qui utilise l'API Gemini, avec saisie vocale (micro), navigation entre plusieurs écrans (TP Navigation, Atelier 5) et connexion à Firebase. Testée sur le web ; les dossiers Android et iOS sont configurés mais pas encore testés.
 
 ## Fonctionnalités
 - Chat avec Gemini : champ de texte, bouton Envoyer (ou Entrée), liste des messages.
 - Micro : reconnaissance vocale (`speech_to_text`), le texte est écrit dans le champ de saisie.
+- Firebase : projet `AssistantVocal` relié à l'application et initialisé au démarrage (`firebase_core`, `firebase_auth`).
 - Navigation : routes nommées, routes non nommées, animation de glissement, Drawer, barre de navigation inférieure.
 
 ## Installation
@@ -25,11 +26,27 @@ Application web Flutter : un chatbot qui utilise l'API Gemini, avec saisie vocal
 
 > Sur le web, le fichier `.env` est embarqué dans l'application : la clé est visible dans le navigateur. À utiliser en local, ne pas publier avec une vraie clé. `.env` est dans `.gitignore`.
 
+## Firebase
+La configuration a été générée avec FlutterFire CLI (`lib/firebase_options.dart`, `firebase.json`, `android/app/google-services.json`).
+
+Pour relier l'application à un autre projet Firebase :
+```
+npm install -g firebase-tools
+firebase login
+dart pub global activate flutterfire_cli
+flutterfire configure
+```
+
+`main()` appelle `WidgetsFlutterBinding.ensureInitialized()` puis `Firebase.initializeApp(...)` avant `runApp`.
+
+À faire (cours Authentication) : la méthode E-mail / Mot de passe, l'écran d'inscription et de connexion (`createUserWithEmailAndPassword`, `signInWithEmailAndPassword`, `signOut`) et le suivi de l'état avec `authStateChanges()`.
+
 ## Structure
 | Fichier | Contenu |
 |---|---|
 | `lib/main.dart` | `main()` avec `routes` et `onGenerateRoute`, `_buildPageRoute` (animation), `HomeScreen` (barre de navigation), `AccueilPage`, `RecherchePage`, `ProfilPage`, `ThirdScreen`, `Message`, `ChatPage` (assistant vocal) |
 | `lib/menu.dart` | `Menu` : le Drawer (avatar, nom, entrées de navigation) |
+| `lib/firebase_options.dart` | Configuration Firebase générée |
 | `.env` / `.env.example` | Clé API et nom du modèle |
 | `TP_Navigation_Notes.pdf` | Notes du TP : remarques de la prof, ce qui a été fait, réponses aux questions |
 

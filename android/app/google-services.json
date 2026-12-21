@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "420270360250",
+    "project_id": "assistantvocal-1464b",
+    "storage_bucket": "assistantvocal-1464b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:420270360250:android:476001f4d1e45838e3a483",
+        "android_client_info": {
+          "package_name": "com.example.ai_chatbot"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDYnmDeTBcnzXF4K6uUVVFK5eVKDe-B7Yc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

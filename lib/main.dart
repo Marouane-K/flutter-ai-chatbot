@@ -1,13 +1,19 @@
 import 'dart:convert';
 
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:http/http.dart' as http;
 import 'package:speech_to_text/speech_to_text.dart';
 
+import 'firebase_options.dart';
 import 'menu.dart';
 
 Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized(); // prépare Flutter avant Firebase
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  ); // initialise Firebase
   await dotenv.load(fileName: '.env');
   runApp(
     MaterialApp(
